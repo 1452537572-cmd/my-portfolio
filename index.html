@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aria Studio | 丝滑交互作品集</title>
+  <meta name="description" content="纯 HTML CSS JavaScript 打造的高级交互式个人作品集网站，无需后端，可直接部署到 Vercel。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义光标：桌面端显示，移动端自动隐藏 -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- 顶部滚动进度条，由 script.js 控制宽度 -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav">
+      <a class="brand magnetic" href="#home" aria-label="回到首页">Aria Studio</a>
+
+      <button class="nav-toggle magnetic" type="button" aria-label="打开导航菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#works">作品集</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home" aria-labelledby="heroTitle">
+      <!-- 鼠标移动时，JS 会更新这里的光感位置 -->
+      <div class="ambient-field" aria-hidden="true"></div>
+
+      <div class="hero-content reveal">
+        <p class="eyebrow">Interactive Portfolio</p>
+        <h1 id="heroTitle">静态作品集，也可以拥有产品级体验。</h1>
+        <p class="hero-copy">
+          纯原生前端实现丝滑滚动、磁吸交互、作品筛选、详情弹层、3D 微倾斜和精致入场动画。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" href="#works">探索作品</a>
+          <a class="button button-secondary magnetic" href="#contact">开始合作</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-parallax="0.08" aria-label="动态视觉舞台">
+        <div class="visual-surface" id="visualSurface">
+          <span class="visual-orbit"></span>
+          <span class="visual-core"></span>
+          <span class="visual-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="section-kicker reveal">About</div>
+      <div class="about-grid">
+        <h2 id="aboutTitle" class="reveal">用更少的元素，创造更完整的感知。</h2>
+        <div class="about-content reveal">
+          <p>
+            我把作品集当作一个可体验的品牌界面，而不只是图片列表。动效、反馈、节奏和留白一起工作，让浏览过程更安静，也更有记忆点。
+          </p>
+          <p>
+            本站所有高级交互都由原生 JavaScript 驱动，没有框架、没有后端、没有构建流程，适合直接部署到 Vercel、Netlify 或任意静态服务器。
+          </p>
+
+          <div class="stats" id="stats">
+            <div>
+              <strong><span data-count="8">0</span>+</strong>
+              <span>年设计经验</span>
+            </div>
+            <div>
+              <strong><span data-count="60">0</span>+</strong>
+              <span>项目交付</span>
+            </div>
+            <div>
+              <strong><span data-count="12">0</span></strong>
+              <span>行业覆盖</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="works section" id="works" aria-labelledby="worksTitle">
+      <div class="section-kicker reveal">Selected Works</div>
+      <div class="section-title-row reveal">
+        <h2 id="worksTitle">作品集</h2>
+        <p>作品由 JavaScript 数据动态渲染，可筛选、可点击查看详情，后期只改数组即可换内容。</p>
+      </div>
+
+      <!-- 分类筛选：data-filter 对应 script.js 里作品的 category -->
+      <div class="filter-bar reveal" aria-label="作品分类筛选">
+        <button class="filter-button is-active magnetic" type="button" data-filter="all">全部</button>
+        <button class="filter-button magnetic" type="button" data-filter="brand">品牌</button>
+        <button class="filter-button magnetic" type="button" data-filter="digital">数字体验</button>
+        <button class="filter-button magnetic" type="button" data-filter="editorial">内容视觉</button>
+      </div>
+
+      <!-- 作品卡片由 script.js 的 worksData 自动生成 -->
+      <div class="work-grid" id="workGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-inner reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contactTitle">让你的作品，以更丝滑、更高级的方式被看见。</h2>
+        <div class="contact-links">
+          <a class="magnetic" href="mailto:hello@example.com">hello@example.com</a>
+          <a class="magnetic" href="tel:+8613800000000">+86 138 0000 0000</a>
+          <span>Shanghai / Remote</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Aria Studio</span>
+    <a class="magnetic" href="#home">Back to top</a>
+  </footer>
+
+  <!-- 作品详情弹窗：点击作品卡片后由 JS 填充内容 -->
+  <div class="modal" id="workModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-card">
+      <button class="modal-close magnetic" type="button" aria-label="关闭作品详情" data-close-modal>×</button>
+      <div class="modal-image" id="modalImage"></div>
+      <div class="modal-content">
+        <p class="eyebrow" id="modalMeta">Project</p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+        <dl class="modal-list">
+          <div>
+            <dt>服务内容</dt>
+            <dd id="modalService"></dd>
+          </div>
+          <div>
+            <dt>项目年份</dt>
+            <dd id="modalYear"></dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
